@@ -464,6 +464,25 @@ h2 .num{font:500 14px var(--mono);color:var(--accent);opacity:.9}
 }
 .mentor strong{color:var(--text)}
 
+.sports-intro{color:var(--muted);max-width:62ch;margin:-12px 0 28px}
+.sports{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;
+}
+.sport{
+  padding:22px 18px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);backdrop-filter:blur(10px);
+  text-align:center;
+  transition:transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-soft), box-shadow var(--dur) var(--ease-soft);
+}
+.sport:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 14px 32px rgba(0,0,0,.3),0 0 20px var(--glow)}
+.sport .icon{
+  display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;
+  border-radius:12px;font-size:22px;line-height:1;
+  background:rgba(242,184,75,.08);border:1px solid var(--line);
+}
+.sport h3{font:600 16px var(--head);margin-bottom:6px}
+.sport p{color:var(--muted);font-size:13px;font-family:var(--mono)}
+
 .contact p{color:var(--muted);max-width:56ch;margin-bottom:24px}
 
 footer{
@@ -519,6 +538,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <li><a href="#du-an">Dự án</a></li>
     <li><a href="#ky-nang">Năng lực</a></li>
     <li><a href="#giai-thuong">Dấu ấn</a></li>
+    <li><a href="#the-thao">Thể thao</a></li>
     <li><a href="#lien-he">Kết nối</a></li>
   </ul>
   <a class="lang-switch" href="index.html">EN</a>
@@ -651,8 +671,23 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <p class="mentor reveal"><strong>Mentor Hackathon Nghệ An 2022.</strong> Được mời đồng hành kỹ thuật cùng các đội thi — chia sẻ kinh nghiệm xây dựng hệ thống từ A đến Z, định hướng giải pháp và nuôi dưỡng tư duy kỹ sư thực chiến.</p>
 </section>
 
+<section id="the-thao">
+  <h2 class="reveal"><span class="num">05</span> Hoạt động thể thao</h2>
+  <p class="sports-intro reveal">Ngoài công việc, tôi giữ nhịp sống cân bằng qua thể thao — rèn sự tập trung, kỷ luật và tinh thần đồng đội.</p>
+  <div class="sports stagger reveal">
+    <article class="sport"><div class="icon" aria-hidden="true">⚽</div><h3>Đá bóng</h3><p>Đồng đội · nhịp độ</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏓</div><h3>Bóng bàn</h3><p>Phản xạ · chính xác</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏸</div><h3>Cầu lông</h3><p>Tốc độ · bền bỉ</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏊</div><h3>Bơi lội</h3><p>Sức bền · thư giãn</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏃</div><h3>Chạy bộ</h3><p>Sức bền · kỷ luật</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🚴</div><h3>Đạp xe</h3><p>Khám phá · sức khỏe</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏄</div><h3>Chèo SUP</h3><p>Cân bằng · thiên nhiên</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">♟️</div><h3>Đánh cờ</h3><p>Chiến lược · tư duy</p></article>
+  </div>
+</section>
+
 <section id="lien-he" class="contact">
-  <h2 class="reveal"><span class="num">05</span> Kết nối</h2>
+  <h2 class="reveal"><span class="num">06</span> Kết nối</h2>
   <p class="reveal">Tôi đang tìm kiếm vai trò Senior Full-stack Developer — nơi được sở hữu hệ thống từ A đến Z, đề cao chất lượng kỹ thuật, tư duy hệ thống và tinh thần đồng đội. Hiện tại tại Vinh, Nghệ An — sẵn sàng làm việc từ xa với đội ngũ trên mọi miền.</p>
   <div class="btns reveal reveal-delay-1">
     <a class="btn main" href="mailto:bachcanhki6784@gmail.com">bachcanhki6784@gmail.com</a>

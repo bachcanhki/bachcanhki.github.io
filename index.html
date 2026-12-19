@@ -452,6 +452,25 @@ h2 .num{font:500 14px var(--mono);color:var(--accent);opacity:.9}
 }
 .mentor strong{color:var(--text)}
 
+.sports-intro{color:var(--muted);max-width:62ch;margin:-12px 0 28px}
+.sports{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:14px;
+}
+.sport{
+  padding:22px 18px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);backdrop-filter:blur(10px);
+  text-align:center;
+  transition:transform var(--dur) var(--ease-out), border-color var(--dur) var(--ease-soft), box-shadow var(--dur) var(--ease-soft);
+}
+.sport:hover{transform:translateY(-5px);border-color:var(--line-strong);box-shadow:0 14px 32px rgba(0,0,0,.3),0 0 20px var(--glow)}
+.sport .icon{
+  display:grid;place-items:center;width:44px;height:44px;margin:0 auto 12px;
+  border-radius:12px;font-size:22px;line-height:1;
+  background:rgba(242,184,75,.08);border:1px solid var(--line);
+}
+.sport h3{font:600 16px var(--head);margin-bottom:6px}
+.sport p{color:var(--muted);font-size:13px;font-family:var(--mono)}
+
 .contact p{color:var(--muted);max-width:56ch;margin-bottom:24px}
 
 footer{
@@ -507,6 +526,7 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
     <li><a href="#projects">Projects</a></li>
     <li><a href="#skills">Expertise</a></li>
     <li><a href="#awards">Impact</a></li>
+    <li><a href="#sports">Sports</a></li>
     <li><a href="#contact">Connect</a></li>
   </ul>
   <a class="lang-switch" href="vi.html">VI</a>
@@ -639,8 +659,23 @@ footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:1
   <p class="mentor reveal"><strong>Mentor, Nghe An Hackathon 2022.</strong> Invited to walk alongside competing teams — sharing experience building systems end to end, shaping technical direction and fostering a battle-tested engineering mindset.</p>
 </section>
 
+<section id="sports">
+  <h2 class="reveal"><span class="num">05</span> Sports &amp; activities</h2>
+  <p class="sports-intro reveal">Away from the keyboard, I stay balanced through sport — building focus, discipline and teamwork.</p>
+  <div class="sports stagger reveal">
+    <article class="sport"><div class="icon" aria-hidden="true">⚽</div><h3>Football</h3><p>Teamwork · pace</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏓</div><h3>Table tennis</h3><p>Reflex · precision</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏸</div><h3>Badminton</h3><p>Speed · stamina</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏊</div><h3>Swimming</h3><p>Endurance · reset</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏃</div><h3>Running</h3><p>Endurance · discipline</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🚴</div><h3>Cycling</h3><p>Explore · fitness</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">🏄</div><h3>SUP paddling</h3><p>Balance · nature</p></article>
+    <article class="sport"><div class="icon" aria-hidden="true">♟️</div><h3>Chess</h3><p>Strategy · thinking</p></article>
+  </div>
+</section>
+
 <section id="contact" class="contact">
-  <h2 class="reveal"><span class="num">05</span> Let's connect</h2>
+  <h2 class="reveal"><span class="num">06</span> Let's connect</h2>
   <p class="reveal">I am seeking a Senior Full-stack Developer role where I can own systems from A to Z — in an environment that values technical craftsmanship, systems thinking and strong teamwork. Based in Vinh, Nghe An — open to remote collaboration with teams anywhere.</p>
   <div class="btns reveal reveal-delay-1">
     <a class="btn main" href="mailto:bachcanhki6784@gmail.com">bachcanhki6784@gmail.com</a>
