@@ -4,93 +4,733 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Hoàng Văn Cảnh – Senior Full-stack Developer</title>
-<meta name="description" content="Portfolio của Hoàng Văn Cảnh: Full-stack Developer 10 năm kinh nghiệm, livestream, thanh toán trực tuyến, CRM, Vue.js, React, Node.js.">
+<meta name="description" content="Portfolio của Hoàng Văn Cảnh — Senior Full-stack Developer với hơn 10 năm sở hữu hệ thống phần mềm từ A đến Z.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&family=Sora:wght@600;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#0d1520;--surface:#142031;--line:#243449;--text:#e6edf5;--muted:#8fa3b8;--accent:#f2b84b;--accent-ink:#1a1204;--code:#7fd1e8;
---head:"Sora",system-ui,sans-serif;--body:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace}
+:root{
+  --bg:#070b12;
+  --bg-elevated:#0d1520;
+  --surface:rgba(20,32,49,.72);
+  --surface-solid:#142031;
+  --line:rgba(127,209,232,.12);
+  --line-strong:rgba(242,184,75,.35);
+  --text:#e6edf5;
+  --muted:#8fa3b8;
+  --accent:#f2b84b;
+  --accent-ink:#1a1204;
+  --code:#7fd1e8;
+  --glow:rgba(242,184,75,.18);
+  --glow-cyan:rgba(127,209,232,.14);
+  --head:"Sora",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,monospace;
+  --radius:16px;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
 *{box-sizing:border-box;margin:0}
 html{color-scheme:dark;scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font:400 17px/1.65 var(--body)}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font:400 17px/1.65 var(--body);
+  overflow-x:hidden;
+}
 a{color:inherit}
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
-.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:5;background:rgba(13,21,32,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-nav b{font:600 16px var(--head)}
-nav ul{display:flex;gap:22px;list-style:none;padding:0;font-size:15px}
-nav a{text-decoration:none;color:var(--muted)}
-nav a:hover{color:var(--text)}
-.hero{padding:88px 0 72px;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}
-.avatar{width:112px;height:112px;border-radius:50%;object-fit:cover;border:2px solid var(--accent);margin-bottom:24px;display:block}
-.hero h1{font:700 clamp(38px,6vw,64px)/1.08 var(--head);letter-spacing:-.02em}
-.hero .role{margin:18px 0 12px;font:500 18px var(--mono);color:var(--accent)}
+
+/* Ambient background */
+.bg-fx{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(ellipse 80% 60% at 10% -10%, rgba(242,184,75,.16), transparent 55%),
+    radial-gradient(ellipse 70% 50% at 90% 10%, rgba(127,209,232,.12), transparent 50%),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(99,102,241,.1), transparent 55%),
+    var(--bg);
+}
+.orb{
+  position:fixed;border-radius:50%;filter:blur(80px);opacity:.45;z-index:-1;pointer-events:none;
+  animation:orbFloat 18s ease-in-out infinite alternate;
+}
+.orb.a{width:420px;height:420px;background:rgba(242,184,75,.22);top:-80px;left:-60px}
+.orb.b{width:360px;height:360px;background:rgba(127,209,232,.18);top:30%;right:-100px;animation-delay:-6s;animation-duration:22s}
+.orb.c{width:480px;height:480px;background:rgba(99,102,241,.14);bottom:-120px;left:30%;animation-delay:-12s;animation-duration:26s}
+@keyframes orbFloat{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(40px,30px) scale(1.08)}
+  100%{transform:translate(-20px,50px) scale(.95)}
+}
+
+.grid-overlay{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.35;
+  background-image:
+    linear-gradient(rgba(127,209,232,.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127,209,232,.04) 1px, transparent 1px);
+  background-size:64px 64px;
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 30%, #000 20%, transparent 75%);
+  animation:gridDrift 40s linear infinite;
+}
+@keyframes gridDrift{
+  0%{background-position:0 0}
+  100%{background-position:64px 64px}
+}
+
+/* Scroll progress */
+.progress{
+  position:fixed;top:0;left:0;height:2px;width:0;z-index:100;
+  background:linear-gradient(90deg,var(--accent),var(--code));
+  box-shadow:0 0 12px var(--glow);
+  transition:width .1s linear;
+}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+/* Nav */
+nav{
+  position:sticky;top:0;z-index:50;
+  background:rgba(7,11,18,.65);
+  backdrop-filter:blur(16px) saturate(1.4);
+  -webkit-backdrop-filter:blur(16px) saturate(1.4);
+  border-bottom:1px solid var(--line);
+  transition:background .3s var(--ease), box-shadow .3s var(--ease);
+}
+nav.scrolled{background:rgba(7,11,18,.88);box-shadow:0 8px 32px rgba(0,0,0,.35)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:16px}
+.logo{
+  color:var(--text);font:500 18px var(--mono);text-decoration:none;
+  transition:transform .3s var(--ease);
+}
+.logo:hover{transform:scale(1.04)}
+.logo span{color:var(--accent)}
+nav ul{display:flex;gap:8px;list-style:none;padding:0;font-size:14px}
+nav ul a{
+  text-decoration:none;color:var(--muted);padding:8px 12px;border-radius:999px;
+  transition:color .25s, background .25s, transform .25s var(--ease);
+}
+nav ul a:hover{color:var(--text);background:rgba(255,255,255,.04);transform:translateY(-1px)}
+nav ul a.active{color:var(--text);background:rgba(242,184,75,.1);box-shadow:inset 0 0 0 1px var(--line-strong)}
+.lang-switch{
+  color:var(--accent);text-decoration:none;font:500 13px var(--mono);
+  padding:7px 12px;border:1px solid var(--line-strong);border-radius:999px;
+  transition:background .25s, box-shadow .25s, transform .25s var(--ease);
+}
+.lang-switch:hover{background:var(--glow);box-shadow:0 0 20px var(--glow);transform:translateY(-1px)}
+
+/* Reveal */
+.reveal{
+  opacity:0;transform:translateY(28px);
+  transition:opacity .7s var(--ease), transform .7s var(--ease), filter .7s var(--ease);
+  filter:blur(6px);
+}
+.reveal.in{opacity:1;transform:none;filter:blur(0)}
+.reveal-delay-1{transition-delay:.08s}
+.reveal-delay-2{transition-delay:.16s}
+.reveal-delay-3{transition-delay:.24s}
+.reveal-delay-4{transition-delay:.32s}
+.reveal-left{transform:translateX(-32px)}
+.reveal-right{transform:translateX(32px)}
+.reveal-left.in,.reveal-right.in{transform:none}
+.reveal-scale{transform:scale(.94)}
+.reveal-scale.in{transform:none}
+
+/* Stagger children */
+.stagger > *{opacity:0;transform:translateY(16px);transition:opacity .55s var(--ease), transform .55s var(--ease)}
+.stagger.in > *:nth-child(1){transition-delay:.05s}
+.stagger.in > *:nth-child(2){transition-delay:.12s}
+.stagger.in > *:nth-child(3){transition-delay:.19s}
+.stagger.in > *:nth-child(4){transition-delay:.26s}
+.stagger.in > *:nth-child(5){transition-delay:.33s}
+.stagger.in > *:nth-child(6){transition-delay:.4s}
+.stagger.in > *:nth-child(7){transition-delay:.47s}
+.stagger.in > *{opacity:1;transform:none}
+
+/* Hero */
+.hero{
+  padding:96px 0 80px;
+  display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;
+}
+.avatar-wrap{
+  position:relative;width:120px;height:120px;margin-bottom:28px;
+}
+.avatar-wrap::before{
+  content:"";position:absolute;inset:-6px;border-radius:50%;
+  background:conic-gradient(from 0deg, var(--accent), var(--code), transparent 60%, var(--accent));
+  animation:spin 6s linear infinite;
+  opacity:.85;
+}
+.avatar-wrap::after{
+  content:"";position:absolute;inset:-2px;border-radius:50%;background:var(--bg);
+}
+.avatar{
+  position:relative;z-index:1;width:120px;height:120px;border-radius:50%;
+  object-fit:cover;display:block;
+  box-shadow:0 0 40px var(--glow);
+  animation:avatarFloat 5s ease-in-out infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes avatarFloat{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-6px)}
+}
+
+.eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font:500 13px var(--mono);color:var(--code);
+  padding:6px 12px;border-radius:999px;margin-bottom:18px;
+  background:rgba(127,209,232,.08);border:1px solid var(--line);
+  animation:eyebrowIn .8s var(--ease) both;
+}
+@keyframes eyebrowIn{
+  from{opacity:0;transform:translateY(10px) scale(.96)}
+  to{opacity:1;transform:none}
+}
+.eyebrow .dot{
+  width:7px;height:7px;border-radius:50%;background:#34d399;
+  box-shadow:0 0 10px #34d399;animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.55;transform:scale(.85)}}
+
+.hero h1{
+  font:700 clamp(40px,6.2vw,68px)/1.05 var(--head);
+  letter-spacing:-.03em;
+  background:linear-gradient(110deg,#fff 25%, var(--accent) 45%, #fff 55%, var(--accent) 75%);
+  background-size:200% auto;
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:titleShine 6s linear infinite;
+}
+@keyframes titleShine{
+  0%{background-position:0% center}
+  100%{background-position:200% center}
+}
+.hero .role{
+  margin:18px 0 14px;font:500 18px var(--mono);color:var(--accent);
+  display:flex;align-items:center;gap:10px;
+}
+.hero .role::before{
+  content:"";width:28px;height:2px;background:var(--accent);
+  box-shadow:0 0 12px var(--glow);border-radius:2px;
+  animation:lineGrow .8s var(--ease) .4s both;
+}
+@keyframes lineGrow{
+  from{width:0;opacity:0}
+  to{width:28px;opacity:1}
+}
 .hero p{color:var(--muted);max-width:52ch}
-.btns{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
-.btn{padding:11px 20px;border-radius:6px;text-decoration:none;font-weight:500;border:1px solid var(--line)}
-.btn.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
-.btn:hover{border-color:var(--accent)}
-.code{background:var(--surface);border:1px solid var(--line);border-radius:10px;overflow:hidden;font:400 14.5px/1.75 var(--mono)}
-.code header{padding:10px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px}
-.code pre{padding:18px 20px;overflow-x:auto;white-space:pre;font:inherit}
+
+.btns{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}
+.btn{
+  position:relative;padding:12px 22px;border-radius:10px;text-decoration:none;
+  font-weight:500;border:1px solid var(--line);overflow:hidden;
+  transition:transform .3s var(--ease), border-color .3s, box-shadow .3s, background .3s;
+}
+.btn::after{
+  content:"";position:absolute;inset:0;background:linear-gradient(120deg,transparent 30%,rgba(255,255,255,.12) 50%,transparent 70%);
+  transform:translateX(-120%);transition:transform .6s var(--ease);
+}
+.btn:hover{transform:translateY(-3px);border-color:var(--accent);box-shadow:0 12px 28px rgba(0,0,0,.35)}
+.btn:hover::after{transform:translateX(120%)}
+.btn.main{
+  background:linear-gradient(135deg,#f6c85c,var(--accent));
+  color:var(--accent-ink);border-color:transparent;
+  box-shadow:0 8px 24px var(--glow);
+}
+.btn.main:hover{box-shadow:0 14px 36px rgba(242,184,75,.35)}
+
+/* Code card */
+.code{
+  position:relative;background:var(--surface);backdrop-filter:blur(12px);
+  border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  font:400 14.5px/1.75 var(--mono);
+  box-shadow:0 24px 60px rgba(0,0,0,.35);
+  transition:transform .4s var(--ease), box-shadow .4s, border-color .4s;
+}
+.code:hover{transform:translateY(-6px) rotate(-.4deg);border-color:rgba(127,209,232,.28);box-shadow:0 30px 70px rgba(0,0,0,.45),0 0 40px var(--glow-cyan)}
+.code::before{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(135deg,rgba(242,184,75,.06),transparent 40%,rgba(127,209,232,.05));
+}
+.code header{
+  display:flex;align-items:center;gap:8px;
+  padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:13px;
+}
+.dots{display:flex;gap:6px;margin-right:8px}
+.dots i{width:10px;height:10px;border-radius:50%;display:block}
+.dots i:nth-child(1){background:#ff5f57}
+.dots i:nth-child(2){background:#febc2e}
+.dots i:nth-child(3){background:#28c840}
+.code pre{padding:20px 22px;overflow-x:auto;white-space:pre;font:inherit;position:relative;min-height:17em}
 .k{color:var(--accent)}.s{color:var(--code)}.c{color:#6b7f95}
-section{padding:72px 0;border-top:1px solid var(--line)}
-h2{font:700 30px/1.2 var(--head);letter-spacing:-.01em;margin-bottom:36px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);border-radius:10px}
-.stats div{padding:22px 24px;border-right:1px solid var(--line)}
-.stats div:last-child{border:0}
-.stats strong{display:block;font:700 30px var(--head);color:var(--accent)}
-.stats span{color:var(--muted);font-size:15px}
-.job{display:grid;grid-template-columns:180px 1fr;gap:32px;padding-bottom:44px}
+.cursor-blink{
+  display:inline-block;width:8px;height:1.1em;background:var(--accent);vertical-align:text-bottom;
+  margin-left:2px;animation:blink 1s step-end infinite;
+}
+@keyframes blink{50%{opacity:0}}
+.code.typing .cursor-blink{animation:blink .7s step-end infinite}
+
+section{padding:80px 0;border-top:1px solid var(--line);position:relative}
+h2{
+  font:700 clamp(26px,4vw,34px)/1.2 var(--head);letter-spacing:-.02em;margin-bottom:40px;
+  display:flex;align-items:baseline;gap:14px;
+}
+h2 .num{font:500 14px var(--mono);color:var(--accent);opacity:.9}
+
+/* Stats */
+.stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:14px;
+}
+.stat{
+  padding:24px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--line);backdrop-filter:blur(10px);
+  transition:transform .35s var(--ease), border-color .35s, box-shadow .35s;
+}
+.stat:hover{transform:translateY(-6px);border-color:var(--line-strong);box-shadow:0 16px 40px rgba(0,0,0,.3),0 0 24px var(--glow)}
+.stat strong{
+  display:block;font:700 32px var(--head);color:var(--accent);
+  background:linear-gradient(135deg,var(--accent),#ffe09a);
+  -webkit-background-clip:text;background-clip:text;color:transparent;
+}
+.stat span{color:var(--muted);font-size:14px}
+
+/* Timeline / jobs */
+.timeline{position:relative;padding-left:8px}
+.timeline::before{
+  content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;
+  background:linear-gradient(180deg,var(--accent),var(--code),transparent);
+  opacity:.45;transform-origin:top;transform:scaleY(0);
+  transition:transform 1.2s var(--ease);
+}
+.timeline.drawn::before{transform:scaleY(1)}
+.job{
+  display:grid;grid-template-columns:180px 1fr;gap:32px;padding-bottom:48px;
+  position:relative;padding-left:28px;
+}
+.job::before{
+  content:"";position:absolute;left:0;top:8px;width:16px;height:16px;border-radius:50%;
+  background:var(--bg);border:2px solid var(--accent);
+  box-shadow:0 0 0 4px rgba(242,184,75,.15);
+  transition:box-shadow .3s, background .3s;
+}
+.job:hover::before{background:var(--accent);box-shadow:0 0 0 6px rgba(242,184,75,.25),0 0 20px var(--glow)}
 .job .when{font:400 14px/1.6 var(--mono);color:var(--muted);padding-top:5px}
 .job h3{font:600 20px var(--head)}
-.job .co{color:var(--accent);margin-bottom:12px}
+.job .co{color:var(--accent);margin-bottom:12px;font:500 15px var(--mono)}
 .job ul{padding-left:20px;color:#c3d0de}
-.job li{margin:6px 0}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:24px}
-.card h3{font:600 19px var(--head);margin-bottom:8px}
-.card p{color:var(--muted);font-size:16px}
-.card .tags{margin-top:14px;font:400 13px var(--mono);color:var(--code)}
-.card a{display:inline-block;margin-top:14px;color:var(--accent)}
-.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:28px}
-.skills h3{font:600 16px var(--head);margin-bottom:10px}
-.skills p{font:400 15px/1.9 var(--mono);color:#c3d0de}
-.awards{list-style:none;padding:0;border-top:1px solid var(--line)}
-.awards li{display:flex;justify-content:space-between;gap:24px;padding:14px 0;border-bottom:1px solid var(--line)}
+.job li{margin:8px 0;transition:color .25s, transform .25s}
+.job li:hover{color:var(--text);transform:translateX(4px)}
+
+/* Project cards */
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:18px;perspective:1000px}
+.card{
+  position:relative;background:var(--surface);border:1px solid var(--line);
+  border-radius:var(--radius);padding:26px;overflow:hidden;backdrop-filter:blur(10px);
+  transition:transform .25s var(--ease), border-color .4s, box-shadow .4s;
+  transform-style:preserve-3d;
+}
+.card::before{
+  content:"";position:absolute;inset:0;opacity:0;
+  background:radial-gradient(600px circle at var(--mx,50%) var(--my,50%), rgba(242,184,75,.12), transparent 40%);
+  transition:opacity .35s;
+}
+.card:hover{transform:translateY(-8px);border-color:rgba(242,184,75,.4);box-shadow:0 20px 50px rgba(0,0,0,.4),0 0 30px var(--glow)}
+.card:hover::before{opacity:1}
+.card h3{font:600 19px var(--head);margin-bottom:8px;position:relative}
+.card p{color:var(--muted);font-size:16px;position:relative}
+.card .tags{margin-top:16px;font:400 13px var(--mono);color:var(--code);position:relative}
+.card .shine{
+  position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .4s;
+}
+.card:hover .shine{opacity:.7}
+
+/* Skills */
+.skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.skill-block{
+  padding:22px;border-radius:var(--radius);background:var(--surface);
+  border:1px solid var(--line);backdrop-filter:blur(10px);
+  transition:transform .35s var(--ease), border-color .35s, box-shadow .35s;
+}
+.skill-block:hover{transform:translateY(-4px);border-color:rgba(127,209,232,.3);box-shadow:0 12px 32px rgba(0,0,0,.3)}
+.skills h3{font:600 16px var(--head);margin-bottom:14px;color:var(--accent)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  font:400 13px var(--mono);color:#c3d0de;
+  padding:6px 11px;border-radius:8px;
+  background:rgba(255,255,255,.03);border:1px solid var(--line);
+  transition:transform .25s var(--ease), border-color .25s, color .25s, background .25s;
+}
+.chip:hover{transform:translateY(-2px);color:var(--text);border-color:var(--code);background:rgba(127,209,232,.08)}
+.skill-block.in .chip{
+  animation:chipPop .45s var(--ease) both;
+}
+.skill-block.in .chip:nth-child(1){animation-delay:.05s}
+.skill-block.in .chip:nth-child(2){animation-delay:.1s}
+.skill-block.in .chip:nth-child(3){animation-delay:.15s}
+.skill-block.in .chip:nth-child(4){animation-delay:.2s}
+.skill-block.in .chip:nth-child(5){animation-delay:.25s}
+.skill-block.in .chip:nth-child(6){animation-delay:.3s}
+.skill-block.in .chip:nth-child(7){animation-delay:.35s}
+@keyframes chipPop{
+  from{opacity:0;transform:translateY(8px) scale(.9)}
+  to{opacity:1;transform:none}
+}
+
+/* Awards */
+.awards{list-style:none;padding:0}
+.awards li{
+  display:flex;justify-content:space-between;gap:24px;align-items:center;
+  padding:16px 18px;margin-bottom:10px;border-radius:12px;
+  border:1px solid var(--line);background:var(--surface);backdrop-filter:blur(8px);
+  transition:transform .3s var(--ease), border-color .3s, box-shadow .3s;
+}
+.awards li:hover{transform:translateX(8px);border-color:var(--line-strong);box-shadow:0 10px 28px rgba(0,0,0,.28)}
 .awards time{font:400 14px var(--mono);color:var(--muted);white-space:nowrap}
-.mentor{margin-top:32px;color:var(--muted);max-width:68ch}
+.mentor{
+  margin-top:28px;color:var(--muted);max-width:68ch;
+  padding:20px 22px;border-radius:var(--radius);
+  border:1px solid var(--line);background:linear-gradient(135deg,rgba(242,184,75,.06),rgba(127,209,232,.04));
+}
 .mentor strong{color:var(--text)}
+
 .contact p{color:var(--muted);max-width:56ch;margin-bottom:24px}
-footer{padding:28px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+
+footer{
+  padding:32px 0;border-top:1px solid var(--line);color:var(--muted);font-size:14px;
+}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.back-top{
+  color:var(--muted);text-decoration:none;font:500 13px var(--mono);
+  transition:color .25s, transform .25s;
+}
+.back-top:hover{color:var(--accent);transform:translateY(-2px)}
+
 @media(max-width:820px){
-.hero{grid-template-columns:1fr;padding-top:56px}
-.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(2){border-right:0}.stats div:nth-child(-n+2){border-bottom:1px solid var(--line)}
-.job{grid-template-columns:1fr;gap:6px}
-nav ul{gap:14px;font-size:14px}nav li:nth-child(n+4){display:none}}
+  .hero{grid-template-columns:1fr;padding-top:64px;gap:36px}
+  .stats{grid-template-columns:1fr 1fr}
+  .job{grid-template-columns:1fr;gap:6px}
+  nav ul{gap:2px;font-size:13px}
+  nav li:nth-child(n+4){display:none}
+  .orb{opacity:.28}
+}
+.float-btn{
+  position:fixed;right:22px;bottom:22px;z-index:60;
+  width:46px;height:46px;border-radius:50%;
+  display:grid;place-items:center;text-decoration:none;
+  background:rgba(20,32,49,.85);border:1px solid var(--line-strong);
+  color:var(--accent);backdrop-filter:blur(10px);
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+  opacity:0;pointer-events:none;transform:translateY(12px);
+  transition:opacity .35s, transform .35s var(--ease), background .25s, box-shadow .25s;
+}
+.float-btn.show{opacity:1;pointer-events:auto;transform:none}
+.float-btn:hover{background:var(--glow);box-shadow:0 0 24px var(--glow);transform:translateY(-3px)}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+  .reveal,.stagger > *{opacity:1;transform:none;filter:none}
+  .timeline::before{transform:none}
+}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><a href="#" aria-label="BCK" style="color:var(--text);font:500 18px var(--mono)">&lt;<span style="color:var(--accent)">BCK</span> /&gt;</a>
-<ul><li><a href="#kinh-nghiem">Kinh nghiệm</a></li><li><a href="#du-an">Dự án</a></li><li><a href="#ky-nang">Kỹ năng</a></li><li><a href="#giai-thuong">Giải thưởng</a></li><li><a href="#lien-he">Liên hệ</a></li></ul><a href="index.html" style="color:var(--accent);text-decoration:none;font:500 14px var(--mono)">EN</a></div></nav>
+<div class="bg-fx" aria-hidden="true"></div>
+<div class="orb a" aria-hidden="true"></div>
+<div class="orb b" aria-hidden="true"></div>
+<div class="orb c" aria-hidden="true"></div>
+<div class="grid-overlay" aria-hidden="true"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<nav id="nav"><div class="wrap">
+  <a class="logo" href="#" aria-label="BCK">&lt;<span>BCK</span> /&gt;</a>
+  <ul>
+    <li><a href="#kinh-nghiem">Sự nghiệp</a></li>
+    <li><a href="#du-an">Dự án</a></li>
+    <li><a href="#ky-nang">Năng lực</a></li>
+    <li><a href="#giai-thuong">Dấu ấn</a></li>
+    <li><a href="#lien-he">Kết nối</a></li>
+  </ul>
+  <a class="lang-switch" href="index.html">EN</a>
+</div></nav>
 
 <main class="wrap">
 <div class="hero">
-  <div>
-    <img class="avatar" src="avatar.jpg" alt="Ảnh chân dung Hoàng Văn Cảnh" width="112" height="112">
+  <div class="reveal reveal-left">
+    <div class="avatar-wrap">
+      <img class="avatar" src="avatar.jpg" alt="Ảnh chân dung Hoàng Văn Cảnh" width="120" height="120">
+    </div>
     <h1>Hoàng Văn Cảnh</h1>
     <div class="role">Senior Full-stack Developer</div>
-    <p>10 năm xây dựng nền tảng web và phần mềm nghiệp vụ: từ livestream, vé điện tử đến cổng thanh toán và CRM. Mình viết phần mềm chạy ổn định, dễ bảo trì và hỗ trợ khách hàng đến cùng.</p>
-    <div class="btns"><a class="btn main" href="#du-an">Xem dự án</a><a class="btn" href="CV_HOANG_VAN_CANH_VI.pdf" download>Tải CV</a><a class="btn" href="#lien-he">Liên hệ</a></div>
+    <p>Hơn một thập kỷ đồng hành cùng các sản phẩm phần mềm từ ý tưởng đến vận hành thực tế. Tôi không dừng ở giao diện — mà sở hữu hệ thống từ A đến Z: tư duy rõ ràng, chất lượng bền vững và trách nhiệm xuyên suốt vòng đời sản phẩm.</p>
+    <div class="btns">
+      <a class="btn main" href="#du-an">Khám phá dự án</a>
+      <a class="btn" href="CV_HOANG_VAN_CANH_VI.pdf" download>Tải CV</a>
+      <a class="btn" href="#lien-he">Kết nối</a>
+    </div>
   </div>
-  <div class="code" aria-label="Tóm tắt hồ sơ dạng code">
-    <header>profile.ts</header>
-<pre><span class="k">const</span> canh = {
+  <div class="code reveal reveal-right reveal-delay-2" id="code-card" aria-label="Tóm tắt hồ sơ dạng code">
+    <header><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>profile.ts</header>
+<pre id="typed-code"></pre>
+  </div>
+</div>
+
+<section style="padding-top:0;border:0">
+  <div class="stats stagger reveal">
+    <div class="stat"><strong data-count="10" data-suffix=" năm">0 năm</strong><span>kinh nghiệm Full-stack</span></div>
+    <div class="stat"><strong data-count="9" data-suffix=" năm">0 năm</strong><span>đồng hành cùng Gostream</span></div>
+    <div class="stat"><strong data-count="4" data-suffix=" giải">0 giải</strong><span>công nhận trong cuộc thi công nghệ</span></div>
+    <div class="stat"><strong data-count="5" data-suffix="+">0+</strong><span>cổng thanh toán đã tích hợp</span></div>
+  </div>
+</section>
+
+<section id="kinh-nghiem">
+  <h2 class="reveal"><span class="num">01</span> Hành trình nghề nghiệp</h2>
+  <div class="timeline">
+  <div class="job reveal">
+    <div class="when">10/2017 – 10/2026</div>
+    <div>
+      <h3>Full-stack Developer</h3>
+      <div class="co">Gostream Technology JSC</div>
+      <ul>
+        <li>Đảm nhiệm duy trì và mở rộng toàn bộ hệ thống Gostream — livestream từ video quay sẵn — từ lõi nghiệp vụ đến vận hành, tối ưu độ ổn định và khả năng mở rộng theo thực tế.</li>
+        <li>Xây dựng Gostudio v1 end-to-end: hệ thống livestream thời gian thực từ camera, tích hợp Facebook API và YouTube API trong cùng một chuỗi phát sóng.</li>
+        <li>Góp phần kiến tạo TikTour — hệ thống bán vé trực tuyến hoàn chỉnh, từ trải nghiệm người dùng đến luồng giao dịch đáng tin cậy.</li>
+        <li>Dẫn dắt tích hợp đa cổng thanh toán — Payoo, PayPal, NAPAS, BIDV và dịch vụ liên quan — bảo đảm luồng tiền thông suốt giữa hệ thống và đối tác tài chính.</li>
+        <li>Phát triển hệ sinh thái nghiệp vụ end-to-end: CRM, quản trị nội bộ, quản lý bán hàng, thương mại điện tử và tin tức — không dừng ở giao diện, mà bao gồm dữ liệu, API và vận hành.</li>
+        <li>Triển khai, giám sát và xử lý sự cố trên Linux server; đồng hành khách hàng từ xa cũng như trực tiếp trong các chuyến công tác.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job reveal">
+    <div class="when">09/2016 – 10/2017</div>
+    <div>
+      <h3>Full-stack Developer</h3>
+      <div class="co">Godream Solution Technology</div>
+      <ul>
+        <li>Phân tích yêu cầu nghiệp vụ và xây dựng hệ thống phần mềm sát mục tiêu từng khách hàng — từ thiết kế đến bàn giao vận hành.</li>
+        <li>Phát triển module, tích hợp tính năng mới và hoàn thiện trải nghiệm trên nhiều thiết bị trong cùng một hệ thống.</li>
+        <li>Đánh giá hiệu năng, chẩn đoán gốc rễ và khắc phục sự cố trên các hệ thống đang chạy production.</li>
+        <li>Làm chủ Phalcon, WordPress, PHP, MySQL cùng quy trình phối hợp Git và Jira xuyên suốt vòng đời dự án.</li>
+      </ul>
+    </div>
+  </div>
+  <div class="job reveal" style="padding-bottom:0">
+    <div class="when">10/2012 – 08/2016</div>
+    <div>
+      <h3>Kỹ thuật phần mềm — loại Khá</h3>
+      <div class="co">Đại học FPT, Hòa Lạc, Hà Nội</div>
+    </div>
+  </div>
+  </div>
+</section>
+
+<section id="du-an">
+  <h2 class="reveal"><span class="num">02</span> Dự án tiêu biểu</h2>
+  <div class="grid stagger reveal">
+    <article class="card"><span class="shine"></span><h3>Gostream</h3><p>Hệ thống livestream từ video quay sẵn — tôi duy trì và nâng cấp toàn bộ chuỗi từ ứng dụng đến server, phục vụ vận hành ổn định lâu dài.</p><div class="tags">Vue · Node.js · Linux</div></article>
+    <article class="card"><span class="shine"></span><h3>Gostudio v1</h3><p>Hệ thống livestream thời gian thực từ camera — xây dựng end-to-end, tích hợp Facebook API và YouTube API trong cùng một luồng phát sóng.</p><div class="tags">React · Node.js · Firebase</div></article>
+    <article class="card"><span class="shine"></span><h3>TikTour</h3><p>Hệ thống bán vé trực tuyến; tôi đóng góp phát triển lõi nghiệp vụ và luồng thanh toán tin cậy xuyên suốt.</p><div class="tags">Full-stack · Thanh toán online</div></article>
+    <article class="card"><span class="shine"></span><h3>Tích hợp thanh toán</h3><p>Kết nối Payoo, PayPal, NAPAS, BIDV và nhiều cổng khác — chuẩn hóa API giữa hệ thống nghiệp vụ và đối tác tài chính.</p><div class="tags">Payment gateway · API</div></article>
+    <article class="card"><span class="shine"></span><h3>CRM và quản lý bán hàng</h3><p>Hệ thống quản trị khách hàng và vận hành nội bộ end-to-end — dữ liệu, nghiệp vụ và giao diện trong một chuỗi thống nhất.</p><div class="tags">MongoDB · Node.js · Vue</div></article>
+    <article class="card"><span class="shine"></span><h3>Thương mại điện tử &amp; tin tức</h3><p>Xây dựng và bảo trì các hệ thống doanh nghiệp hoàn chỉnh — từ nội dung, giao dịch đến vận hành lâu dài.</p><div class="tags">PHP · MySQL · WordPress</div></article>
+  </div>
+</section>
+
+<section id="ky-nang">
+  <h2 class="reveal"><span class="num">03</span> Năng lực chuyên môn</h2>
+  <div class="skills">
+    <div class="skill-block reveal">
+      <h3>Frontend</h3>
+      <div class="chips">
+        <span class="chip">Vue.js</span><span class="chip">React</span><span class="chip">TypeScript</span>
+        <span class="chip">HTML/CSS</span><span class="chip">SASS</span><span class="chip">Bootstrap</span><span class="chip">jQuery</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-1">
+      <h3>Backend</h3>
+      <div class="chips">
+        <span class="chip">Node.js</span><span class="chip">PHP</span><span class="chip">Phalcon</span>
+        <span class="chip">REST API</span><span class="chip">Facebook API</span><span class="chip">YouTube API</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-2">
+      <h3>Dữ liệu</h3>
+      <div class="chips">
+        <span class="chip">MongoDB</span><span class="chip">MySQL</span><span class="chip">Firebase</span>
+      </div>
+    </div>
+    <div class="skill-block reveal reveal-delay-3">
+      <h3>Vận hành &amp; công cụ</h3>
+      <div class="chips">
+        <span class="chip">Linux server</span><span class="chip">Git</span><span class="chip">Jira</span>
+        <span class="chip">OOP</span><span class="chip">MVC</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="giai-thuong">
+  <h2 class="reveal"><span class="num">04</span> Dấu ấn &amp; đóng góp</h2>
+  <ul class="awards">
+    <li class="reveal"><span>Giải Nhất Techfest Vietnam 2020</span><time>11/2020</time></li>
+    <li class="reveal reveal-delay-1"><span>Giải Đặc biệt "Công trình khoa học sáng tạo" tỉnh Nghệ An</span><time>09/2020</time></li>
+    <li class="reveal reveal-delay-2"><span>Giải Nhì cuộc thi "Nhân tài Đất Việt 2019"</span><time>11/2019</time></li>
+    <li class="reveal reveal-delay-3"><span>Giải Nhất cuộc thi "Khởi nghiệp đổi mới sáng tạo" tỉnh Nghệ An</span><time>08/2019</time></li>
+  </ul>
+  <p class="mentor reveal"><strong>Mentor Hackathon Nghệ An 2022.</strong> Được mời đồng hành kỹ thuật cùng các đội thi — chia sẻ kinh nghiệm xây dựng hệ thống từ A đến Z, định hướng giải pháp và nuôi dưỡng tư duy kỹ sư thực chiến.</p>
+</section>
+
+<section id="lien-he" class="contact">
+  <h2 class="reveal"><span class="num">05</span> Kết nối</h2>
+  <p class="reveal">Tôi đang tìm kiếm vai trò Senior Full-stack Developer — nơi được sở hữu hệ thống từ A đến Z, đề cao chất lượng kỹ thuật, tư duy hệ thống và tinh thần đồng đội. Hiện tại tại Vinh, Nghệ An — sẵn sàng làm việc từ xa với đội ngũ trên mọi miền.</p>
+  <div class="btns reveal reveal-delay-1">
+    <a class="btn main" href="mailto:bachcanhki6784@gmail.com">bachcanhki6784@gmail.com</a>
+    <a class="btn" href="tel:0365076026">0365 076 026</a>
+    <a class="btn" href="tel:0917541512">0917 541 512</a>
+    <a class="btn" href="https://fb.com/hoangcanh.bck" target="_blank" rel="noopener">Facebook</a>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap">
+  <span>© 2016 Bạch Cảnh Kì</span>
+  <a class="back-top" href="#">↑ Về đầu trang</a>
+</div></footer>
+<a class="float-btn" id="float-top" href="#" aria-label="Về đầu trang">↑</a>
+
+<script>
+(() => {
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nav = document.getElementById('nav');
+  const progress = document.getElementById('progress');
+  const floatTop = document.getElementById('float-top');
+  const orbs = document.querySelectorAll('.orb');
+  const sections = [...document.querySelectorAll('section[id]')];
+  const navLinks = [...document.querySelectorAll('nav ul a')];
+
+  const onScroll = () => {
+    const h = document.documentElement;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? (h.scrollTop / max) * 100 : 0;
+    progress.style.width = pct + '%';
+    nav.classList.toggle('scrolled', window.scrollY > 24);
+    floatTop.classList.toggle('show', window.scrollY > 480);
+
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + current);
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+
+  const reveals = document.querySelectorAll('.reveal');
+  if (reduce) {
+    reveals.forEach(el => el.classList.add('in'));
+    document.querySelectorAll('.timeline').forEach(t => t.classList.add('drawn'));
+  } else {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          if (e.target.classList.contains('timeline') || e.target.querySelector?.('.timeline')) {
+            (e.target.classList.contains('timeline') ? e.target : e.target.querySelector('.timeline'))?.classList.add('drawn');
+          }
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -40px 0px' });
+    reveals.forEach(el => io.observe(el));
+
+    const timeline = document.querySelector('.timeline');
+    if (timeline) {
+      const tIo = new IntersectionObserver((entries) => {
+        entries.forEach(e => {
+          if (e.isIntersecting) {
+            e.target.classList.add('drawn');
+            tIo.unobserve(e.target);
+          }
+        });
+      }, { threshold: 0.2 });
+      tIo.observe(timeline);
+    }
+  }
+
+  // Stat counters
+  const counters = document.querySelectorAll('[data-count]');
+  const animateCount = (el) => {
+    const target = Number(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    if (reduce) { el.textContent = target + suffix; return; }
+    const duration = 1100;
+    const start = performance.now();
+    const tick = (now) => {
+      const t = Math.min(1, (now - start) / duration);
+      const eased = 1 - Math.pow(1 - t, 3);
+      el.textContent = Math.round(target * eased) + suffix;
+      if (t < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  };
+  const countIo = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        animateCount(e.target);
+        countIo.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(el => countIo.observe(el));
+
+  // Card spotlight + tilt
+  document.querySelectorAll('.card').forEach(card => {
+    card.addEventListener('pointermove', (e) => {
+      const r = card.getBoundingClientRect();
+      const x = e.clientX - r.left;
+      const y = e.clientY - r.top;
+      card.style.setProperty('--mx', x + 'px');
+      card.style.setProperty('--my', y + 'px');
+      if (reduce) return;
+      const rx = ((y / r.height) - 0.5) * -6;
+      const ry = ((x / r.width) - 0.5) * 6;
+      card.style.transform = `translateY(-8px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+    });
+    card.addEventListener('pointerleave', () => {
+      card.style.transform = '';
+    });
+  });
+
+  // Mouse parallax for orbs
+  if (!reduce) {
+    let mx = 0, my = 0, cx = 0, cy = 0;
+    window.addEventListener('pointermove', (e) => {
+      mx = (e.clientX / window.innerWidth - 0.5) * 24;
+      my = (e.clientY / window.innerHeight - 0.5) * 18;
+    }, { passive: true });
+    const loop = () => {
+      cx += (mx - cx) * 0.06;
+      cy += (my - cy) * 0.06;
+      orbs.forEach((orb, i) => {
+        const f = (i + 1) * 0.45;
+        orb.style.translate = `${cx * f}px ${cy * f}px`;
+      });
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
+  }
+
+  // Typewriter for profile.ts
+  const pre = document.getElementById('typed-code');
+  const codeCard = document.getElementById('code-card');
+  const fullHtml =
+`<span class="k">const</span> canh = {
   role: <span class="s">"Senior Full-stack"</span>,
+  scope: <span class="s">"Hệ thống A → Z"</span>,
   years: <span class="s">10</span>,
   base: <span class="s">"Vinh, Nghệ An"</span>,
   frontend: [<span class="s">"Vue"</span>, <span class="s">"React"</span>],
@@ -99,102 +739,45 @@ nav ul{gap:14px;font-size:14px}nav li:nth-child(n+4){display:none}}
          <span class="s">"Firebase"</span>],
   ops: <span class="s">"Linux server"</span>,
   mentor: <span class="s">"Hackathon Nghệ An"</span>,
-}</pre>
-  </div>
-</div>
+}`;
 
-<section style="padding-top:0;border:0">
-  <div class="stats">
-    <div><strong>10 năm</strong><span>làm Full-stack</span></div>
-    <div><strong>9 năm</strong><span>tại Gostream</span></div>
-    <div><strong>4 giải</strong><span>cuộc thi công nghệ</span></div>
-    <div><strong>5+</strong><span>cổng thanh toán tích hợp</span></div>
-  </div>
-</section>
-
-<section id="kinh-nghiem">
-  <h2>Kinh nghiệm làm việc</h2>
-  <div class="job">
-    <div class="when">10/2017 – 10/2026</div>
-    <div>
-      <h3>Full-stack Developer</h3>
-      <div class="co">Gostream Technology JSC</div>
-      <ul>
-        <li>Duy trì và phát triển Gostream, phần mềm livestream từ video quay sẵn.</li>
-        <li>Xây dựng Gostudio v1, website livestream từ camera thực.</li>
-        <li>Tham gia phát triển TikTour, nền tảng bán vé trực tuyến.</li>
-        <li>Tích hợp cổng thanh toán Payoo, PayPal, NAPAS, BIDV và các dịch vụ khác.</li>
-        <li>Phát triển hệ thống CRM, quản lý nội bộ, quản lý bán hàng, website thương mại điện tử và tin tức.</li>
-        <li>Quản trị tác vụ trên Linux server; hỗ trợ khách hàng từ xa hoặc trực tiếp khi đi công tác.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="job">
-    <div class="when">09/2016 – 10/2017</div>
-    <div>
-      <h3>Full-stack Developer</h3>
-      <div class="co">Godream Solution Technology</div>
-      <ul>
-        <li>Phân tích yêu cầu và xây dựng website theo đúng nhu cầu khách hàng.</li>
-        <li>Phát triển module, tích hợp tính năng mới, làm giao diện mobile.</li>
-        <li>Phân tích hiệu năng, chẩn đoán và xử lý sự cố hệ thống web.</li>
-        <li>Làm việc với Phalcon, WordPress, PHP, MySQL, Git, Jira.</li>
-      </ul>
-    </div>
-  </div>
-  <div class="job" style="padding-bottom:0">
-    <div class="when">10/2012 – 08/2016</div>
-    <div>
-      <h3>Kỹ thuật phần mềm, loại Khá</h3>
-      <div class="co">Đại học FPT, Hòa Lạc, Hà Nội</div>
-    </div>
-  </div>
-</section>
-
-<section id="du-an">
-  <h2>Dự án tiêu biểu</h2>
-  <div class="grid">
-    <article class="card"><h3>Gostream</h3><p>Phần mềm livestream từ video quay sẵn, được mình duy trì và nâng cấp liên tục.</p><div class="tags">Vue · Node.js · Linux</div></article>
-    <article class="card"><h3>Gostudio v1</h3><p>Website livestream trực tiếp từ camera thực, tích hợp Facebook API và YouTube API.</p><div class="tags">React · Node.js · Firebase</div></article>
-    <article class="card"><h3>TikTour</h3><p>Nền tảng bán vé trực tuyến, mình tham gia phát triển và tích hợp thanh toán.</p><div class="tags">Web · Thanh toán online</div></article>
-    <article class="card"><h3>Tích hợp thanh toán</h3><p>Kết nối Payoo, PayPal, NAPAS, BIDV và nhiều cổng khác cho các sản phẩm của công ty.</p><div class="tags">Payment gateway · API</div></article>
-    <article class="card"><h3>CRM và quản lý bán hàng</h3><p>Hệ thống quản lý khách hàng, vận hành nội bộ và hỗ trợ nghiệp vụ bán hàng.</p><div class="tags">MongoDB · Node.js · Vue</div></article>
-    <article class="card"><h3>Website thương mại điện tử và tin tức</h3><p>Phát triển và bảo trì nhiều website cho khách hàng doanh nghiệp.</p><div class="tags">PHP · MySQL · WordPress</div></article>
-  </div>
-</section>
-
-<section id="ky-nang">
-  <h2>Kỹ năng</h2>
-  <div class="skills">
-    <div><h3>Frontend</h3><p>Vue.js · React · TypeScript · HTML/CSS · SASS · Bootstrap · jQuery</p></div>
-    <div><h3>Backend</h3><p>Node.js · PHP · Phalcon · REST API · Facebook API · YouTube API</p></div>
-    <div><h3>Dữ liệu</h3><p>MongoDB · MySQL · Firebase</p></div>
-    <div><h3>Vận hành và công cụ</h3><p>Linux server · Git · Jira · OOP · MVC</p></div>
-  </div>
-</section>
-
-<section id="giai-thuong">
-  <h2>Giải thưởng và hoạt động</h2>
-  <ul class="awards">
-    <li><span>Giải Nhất Techfest Vietnam 2020</span><time>11/2020</time></li>
-    <li><span>Giải Đặc biệt "Công trình khoa học sáng tạo" tỉnh Nghệ An</span><time>09/2020</time></li>
-    <li><span>Giải Nhì cuộc thi "Nhân tài Đất Việt 2019"</span><time>11/2019</time></li>
-    <li><span>Giải Nhất cuộc thi "Khởi nghiệp đổi mới sáng tạo" tỉnh Nghệ An</span><time>08/2019</time></li>
-  </ul>
-  <p class="mentor"><strong>Mentor Hackathon Nghệ An 2022.</strong> Mình được mời hướng dẫn kỹ thuật cho các đội thi, chia sẻ kinh nghiệm phát triển phần mềm và sản phẩm.</p>
-</section>
-
-<section id="lien-he" class="contact">
-  <h2>Liên hệ</h2>
-  <p>Mình đang tìm cơ hội Senior Full-stack Developer, nơi có thể đóng góp vào giải quyết bài toán kỹ thuật và làm việc nhóm. Vinh, Nghệ An; sẵn sàng làm việc từ xa.</p>
-  <div class="btns">
-    <a class="btn main" href="mailto:bachcanhki6784@gmail.com">bachcanhki6784@gmail.com</a>
-    <a class="btn" href="tel:0365076026">0365 076 026</a>
-    <a class="btn" href="tel:0917541512">0917 541 512</a>
-    <a class="btn" href="https://fb.com/hoangcanh.bck" target="_blank" rel="noopener">Facebook</a>
-  </div>
-</section>
-</main>
-<footer><div class="wrap">© 2026 Hoàng Văn Cảnh</div></footer>
+  if (reduce) {
+    pre.innerHTML = fullHtml + '<span class="cursor-blink" aria-hidden="true"></span>';
+  } else {
+    const plain = `const canh = {
+  role: "Senior Full-stack",
+  scope: "Hệ thống A → Z",
+  years: 10,
+  base: "Vinh, Nghệ An",
+  frontend: ["Vue", "React"],
+  backend: ["Node.js", "PHP"],
+  data: ["MongoDB", "MySQL",
+         "Firebase"],
+  ops: "Linux server",
+  mentor: "Hackathon Nghệ An",
+}`;
+    let i = 0;
+    codeCard?.classList.add('typing');
+    pre.innerHTML = '<span class="cursor-blink" aria-hidden="true"></span>';
+    const type = () => {
+      i++;
+      // Render typed plain text with simple syntax highlight at the end only for speed
+      const slice = plain.slice(0, i);
+      pre.innerHTML = slice
+        .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+        .replace(/\b(const)\b/g,'<span class="k">$1</span>')
+        .replace(/"([^"]*)"/g,'<span class="s">"$1"</span>')
+        + '<span class="cursor-blink" aria-hidden="true"></span>';
+      if (i < plain.length) {
+        setTimeout(type, plain[i-1] === '\n' ? 40 : 12 + Math.random() * 18);
+      } else {
+        pre.innerHTML = fullHtml + '<span class="cursor-blink" aria-hidden="true"></span>';
+        codeCard?.classList.remove('typing');
+      }
+    };
+    setTimeout(type, 500);
+  }
+})();
+</script>
 </body>
 </html>
